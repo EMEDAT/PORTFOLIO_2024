@@ -107,7 +107,7 @@ const Work = () => {
 
       { (activeFilter === 'Mobile App' || activeFilter === 'All') && (
         <p className='notice'>
-          <strong>NB: </strong> Due to expo publish being phased out and will no longer be supported after February 12, 2024 with developers advised to migrate to a paid plan on EAS service. The "AORA" and "CareerPulse" mobile applications under the 'Mobile App' section will have only active code links as subscription services are not viable. <br /> To view the mobile application projects in real time, please use the <strong>CONTACT</strong> section and i'll get back to you as early as possible. Thank you for your understanding.
+          <strong>NB: </strong> Due to expo publish being phased out and will no longer be supported after February 12, 2024 with developers advised to migrate to a paid plan on EAS service. The <strong>AORA</strong> and <strong>CareerPulse</strong> mobile applications under the 'Mobile App' section will have only active code links as subscription services are not viable. <br /> To view the mobile application projects in real time, please use the <strong>CONTACT</strong> section and i'll get back to you as early as possible. Thank you for your understanding.
         </p>
       )}
     </>
