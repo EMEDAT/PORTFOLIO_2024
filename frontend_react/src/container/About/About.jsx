@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-// import { AiFillEye, AiFillGithub } from 'react-icons/ai';
 
 import { AppWrap, MotionWrap } from '../../wrapper';
 import './About.scss'
@@ -35,9 +34,14 @@ const About = () => {
               </motion.div>
             ))}
             <div className="newarea">
-                <a className='zero' href='#' alt="Emedat Resume default/dark mode">
+              <a 
+                className='zero' 
+                href="https://drive.google.com/file/d/1a2KlEaCwZ_bEZiKvnfbC-RKXN_4iP9nZ/view?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Download Resume
-                </a>
+              </a>
             </div>
     </div>
     </>
