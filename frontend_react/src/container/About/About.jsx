@@ -36,7 +36,7 @@ const About = () => {
             <div className="newarea">
               <a 
                 className='zero' 
-                href="https://drive.google.com/file/d/1a2KlEaCwZ_bEZiKvnfbC-RKXN_4iP9nZ/view?usp=drive_link"
+                href="https://drive.google.com/drive/folders/1cOYtdud-9AnEKLAGpoLiAhcR5cs1zhqN?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
