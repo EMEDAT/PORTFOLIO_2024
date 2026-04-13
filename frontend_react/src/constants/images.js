@@ -85,6 +85,10 @@ import CHOWSIDE from '../assets/CHOWSIDE.png';
 import NEXUS from '../assets/NEXUS.png';
 import FINERY from '../assets/FINERY.png';
 import TWMN from '../assets/TWMN.png';
+import ai_insurance from '../assets/ai_insurance.png';
+import barterTrybe from '../assets/barterTrybe.jpeg';
+import boulevardlegacy from '../assets/boulevardlegacy.jpeg';
+import DCNY from '../assets/DCNY.jpeg'
 
 const images = {
   email,
@@ -169,6 +173,10 @@ const images = {
   jobSearch,
   github,
   java,
+  ai_insurance,
+  barterTrybe,
+  boulevardlegacy,
+  DCNY,
 };
 
 export default images;
