@@ -65,7 +65,9 @@ const Testimonial = () => {
             transition={{ duration: 0.5, type: 'tween' }}
             key={brand._id}
           >
-            <img src={urlFor(brand.imgUrl)} alt={brand.name} />
+            <a href={brand.link} target="_blank" rel="noopener noreferrer">
+              <img src={urlFor(brand.imgUrl)} alt={brand.name} />
+            </a>
           </motion.div>
         ))}
       </div>
