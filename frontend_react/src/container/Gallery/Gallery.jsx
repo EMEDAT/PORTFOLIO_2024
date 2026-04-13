@@ -58,36 +58,6 @@ const Gallery = () => {
 
   }, []);
 
-  const nextSlide = () => {
-    setActiveIndex((prev) => (prev === certifications.length - 1 ? 0 : prev + 1));
-  };
-
-  const prevSlide = () => {
-    setActiveIndex((prev) => (prev === 0 ? certifications.length - 1 : prev - 1));
-  };
-
-  const nextSlide1 = () => {
-    setActiveConferenceIndex((prev) => (prev === conferences.length - 1 ? 0 : prev + 1));
-  };
-
-  const prevSlide1 = () => {
-    setActiveConferenceIndex((prev) => (prev === 0 ? conferences.length - 1 : prev - 1));
-  };
-
-  const nextSlide2 = () => {
-    setActiveMentorshipIndex((prev) => (prev === mentorships.length - 1 ? 0 : prev + 1));
-  };
-
-  const prevSlide2 = () => {
-    setActiveMentorshipIndex((prev) => (prev === 0 ? mentorships.length - 1 : prev - 1));
-  };
-
-  const nextSlide3 = () => {
-    setActiveBlogIndex((prev) => (prev === blogs.length - 1 ? 0 : prev + 1));
-  };
-  const prevSlide3 = () => {
-    setActiveBlogIndex((prev) => (prev === 0 ? blogs.length - 1 : prev - 1));
-  };
 
 
 

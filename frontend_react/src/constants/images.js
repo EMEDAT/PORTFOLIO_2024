@@ -86,7 +86,7 @@ import NEXUS from '../assets/NEXUS.png';
 import FINERY from '../assets/FINERY.png';
 import TWMN from '../assets/TWMN.png';
 
-export default {
+const images = {
   email,
   mobile,
   api,
@@ -170,3 +170,5 @@ export default {
   github,
   java,
 };
+
+export default images;
