@@ -41,7 +41,7 @@ const Work = () => {
       <h2 className="head-text">My Creative <span>Portfolio</span> Section</h2>
 
       <div className="app__work-filter">
-        {['UI/UX', 'Mobile App', 'Web App', 'E-Commerce', 'Fintech App', 'Unreleased App' , 'AI-integrated', 'All'].map((item, index) => (
+        {['UI/UX', 'Mobile App', 'Web App', 'Mini/Side Projects', 'Unreleased App' , 'AI-integrated', 'All'].map((item, index) => (
           <div
             key={index}
             onClick={() => handleWorkFilter(item)}
