@@ -154,6 +154,38 @@
   }
 }
 
+.app__work-experiments-bar {
+  width: 100%;
+  margin-top: 2rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  color: #000;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  gap: 0.5rem;
+  justify-content: center;
+
+  svg {
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background-color: var(--secondary-color);
+    color: #fff;
+  }
+
+  @media screen and (min-width: 2000px) {
+    padding: 1rem 2rem;
+  }
+}
+
+.app__work-experiments {
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
 .notice {
   text-align: center;
 
