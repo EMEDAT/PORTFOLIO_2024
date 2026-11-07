@@ -34,31 +34,26 @@ const Gallery = () => {
 
 
 
-  useEffect(() => {
-    const certQuery = '*[_type == "certifications"]';
-    const confQuery = '*[_type == "conferences"]';
-    const mentorshipQuery = '*[_type == "mentorships"]';
-    const blogQuery = '*[_type == "blog"]';
+useEffect(() => {
+  const load = async () => {
+    try {
+      const [certs, confs, mentors, blogPosts] = await Promise.all([
+        client.fetch('*[_type == "certifications"]'),
+        client.fetch('*[_type == "conferences"]'),
+        client.fetch('*[_type == "mentorships"]'),
+        client.fetch('*[_type == "blog"]'),
+      ]);
+      setCertifications(certs);
+      setConferences(confs);
+      setMentorships(mentors);
+      setBlogs(blogPosts);
+    } catch (error) {
+      console.error('Failed to load gallery data:', error);
+    }
+  };
 
-    client.fetch(certQuery).then((data) => {
-      setCertifications(data);
-    });
-
-    client.fetch(confQuery).then((data) => {
-      setConferences(data);
-    });
-
-    client.fetch(mentorshipQuery).then((data) => {
-      setMentorships(data);
-    });
-
-    client.fetch(blogQuery).then((data) => {
-        setBlogs(data);
-      });
-
-  }, []);
-
-
+  load();
+}, []);
 
 
 
@@ -71,7 +66,7 @@ const Gallery = () => {
         {certifications[activeIndex] && (
         <div className="card">
         <h2>Certifications</h2>
-        <img src={urlFor(certifications[activeIndex].image).url()} alt={certifications[activeIndex].name} />
+        <img src={urlFor(certifications[activeIndex].image).url()} alt={certifications[activeIndex].title} />
         <p className='main'>{certifications[activeIndex].title}</p>
         <p className="description">{certifications[activeIndex].description}</p>
         </div>
@@ -93,7 +88,7 @@ const Gallery = () => {
         {conferences[activeConferenceIndex] && (
         <div className="card">
         <h2>Conferences</h2>
-      <img src={urlFor(conferences[activeConferenceIndex].image).url()} alt={conferences[activeConferenceIndex].name} />
+      <img src={urlFor(conferences[activeConferenceIndex].image).url()} alt={conferences[activeConferenceIndex].title} />
       <p className='main'>{conferences[activeConferenceIndex].title}</p>
       <p className="description">{conferences[activeConferenceIndex].description}</p>
         </div>
@@ -115,7 +110,7 @@ const Gallery = () => {
     {mentorships[activeMentorshipIndex] && (
     <div className="card">
         <h2>Mentorships</h2>
-      <img src={urlFor(mentorships[activeMentorshipIndex].image).url()} alt={mentorships[activeMentorshipIndex].name} />
+      <img src={urlFor(mentorships[activeMentorshipIndex].image).url()} alt={mentorships[activeMentorshipIndex].title} />
       <p className='main'>{mentorships[activeMentorshipIndex].title}</p>
       <p className="description">{mentorships[activeMentorshipIndex].description}</p>
       <a href={mentorships[activeMentorshipIndex].externalLink} target="_blank" rel="noopener noreferrer">Sign Up</a>
@@ -138,7 +133,7 @@ const Gallery = () => {
             {blogs[activeBlogIndex] && (
             <div className="card">
             <h2>Blog Posts</h2>
-            <img src={urlFor(blogs[activeBlogIndex].image).url()} alt={blogs[activeBlogIndex].name} />
+            <img src={urlFor(blogs[activeBlogIndex].image).url()} alt={blogs[activeBlogIndex].title} />
             <p className='main'>{blogs[activeBlogIndex].title}</p>
             <p className="description">{blogs[activeBlogIndex].description}</p>
             <a href={blogs[activeBlogIndex].externalLink} target="_blank" rel="noopener noreferrer">Read More</a>
