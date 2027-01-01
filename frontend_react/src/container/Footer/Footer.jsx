@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaWhatsapp } from 'react-icons/fa';
 
 import { images } from '../../constants';
 import { AppWrap, MotionWrap } from '../../wrapper';
@@ -44,7 +45,7 @@ const Footer = () => {
     <>
       <h2 className="head-text">Take a coffee & chat with me</h2>
 
-      <h5 className='describe'>(Click on link below to message directly on mail or make a direct phone call)</h5>
+      <h5 className='describe'>(Click a link below to email me or message me on WhatsApp)</h5>
 
       <div className="app__footer-cards">
         <div className="app__footer-card ">
@@ -52,8 +53,8 @@ const Footer = () => {
           <a href="mailto:emedattitus24@gmail.com" className="p-text">emedattitus24@gmail.com</a>
         </div>
         <div className="app__footer-card">
-          <img src={images.mobile} alt="phone" style={{width: 24}}/>
-          <a href="tel:(+234) 706 905 6828" className="p-text"> (+234) 706 905 6828 </a>
+          <FaWhatsapp className="app__footer-whatsapp" aria-hidden="true" />
+          <a href="https://wa.me/2347069056828" target="_blank" rel="noreferrer" aria-label="Message me on WhatsApp, (+234) 706 905 6828" className="p-text">(+234) 706 905 6828</a>
         </div>
       </div>
       {status !== 'sent' ? (
