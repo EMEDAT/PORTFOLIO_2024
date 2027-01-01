@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [{ "type": "host", "value": "emedat-swe-2024-portfolio.vercel.app" }],
+      "destination": "https://emedat-swe-portfolio.vercel.app/:path",
+      "permanent": true
+    }
+  ]
+}
