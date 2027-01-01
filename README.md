@@ -2,7 +2,7 @@
 
 My personal portfolio site, showing my projects, experience and skills.
 
-**Live:** https://emedat-swe-2024-portfolio.vercel.app
+**Live:** https://emedat-swe-portfolio.vercel.app
 
 ## Stack
 - Frontend: React, Framer Motion, SCSS
