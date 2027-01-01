@@ -166,8 +166,10 @@
 }
 
 .app__footer-sent {
+  max-width: 100%;
   padding: 2rem 1.5rem;
   text-align: center;
+  overflow-wrap: anywhere;
 
   p {
     margin-top: 1rem;

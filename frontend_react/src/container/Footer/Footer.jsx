@@ -12,6 +12,7 @@ const Footer = () => {
 
   const { name, email, message } = formData;
   const sending = status === 'sending';
+  const firstName = name.trim().split(/\s+/)[0];
 
   const handleChangeInput = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -84,8 +85,8 @@ const Footer = () => {
         </form>
       ) : (
         <div className="app__footer-sent" role="status">
-          <h3 className="head-text">Got it, your message is in my inbox.</h3>
-          <p>I'll get back to you within 48 hours.</p>
+          <h3 className="head-text">Thanks, {firstName}!</h3>
+          <p>Expect a reply within 48 hours.</p>
         </div>
       )}
     </>
