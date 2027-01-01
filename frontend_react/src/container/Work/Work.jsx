@@ -72,7 +72,7 @@ const Work = () => {
   const experimentsBarRef = useRef(null);
 
   useEffect(() => {
-    const query = '*[_type == "works"]';
+    const query = '*[_type == "works"] | order(lower(title) asc)';
 
     client.fetch(query).then((data) => {
       setWorks(data);
