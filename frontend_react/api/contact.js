@@ -42,9 +42,6 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'Invalid request' });
   }
 
-  // Hidden field that people never see. Bots fill it in, so drop those quietly.
-  if (body.website) return res.status(200).json({ ok: true });
-
   const contact = {};
   for (const [field, limit] of Object.entries(LIMITS)) {
     const value = typeof body[field] === 'string' ? body[field].trim() : '';

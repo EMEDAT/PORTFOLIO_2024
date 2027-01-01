@@ -7,10 +7,10 @@ import './Footer.scss';
 const EMAIL = 'emedattitus24@gmail.com';
 
 const Footer = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
 
-  const { name, email, message, website } = formData;
+  const { name, email, message } = formData;
   const sending = status === 'sending';
 
   const handleChangeInput = (e) => {
@@ -75,7 +75,6 @@ const Footer = () => {
               onChange={handleChangeInput}
             />
           </div>
-          <input className="app__footer-trap" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={handleChangeInput} />
           <button type="submit" className="p-text" disabled={sending}>{sending ? 'Sending...' : 'Send Message'}</button>
           {status === 'failed' && (
             <p className="app__footer-error p-text" role="alert">
@@ -84,10 +83,9 @@ const Footer = () => {
           )}
         </form>
       ) : (
-        <div role="status">
-          <h3 className="head-text">
-            Thank you for getting in touch!
-          </h3>
+        <div className="app__footer-sent" role="status">
+          <h3 className="head-text">Got it, your message is in my inbox.</h3>
+          <p>I'll get back to you within 48 hours.</p>
         </div>
       )}
     </>

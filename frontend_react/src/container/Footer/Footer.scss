@@ -149,12 +149,6 @@
     }
   }
 
-  // Hidden from people, filled in by bots.
-  .app__footer-trap {
-    position: absolute;
-    left: -9999px;
-  }
-
   .app__footer-error {
     margin-top: 1.25rem;
     text-align: center;
@@ -171,3 +165,13 @@
   }
 }
 
+.app__footer-sent {
+  padding: 2rem 1.5rem;
+  text-align: center;
+
+  p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: var(--gray-color);
+  }
+}
