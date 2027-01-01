@@ -39,7 +39,8 @@
     padding: 1rem 1rem 1rem 0rem;
     border-radius: 10px;
     cursor: pointer;
-    background-color: #ffffff;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
 
     transition: all 0.3s ease-in-out;
 
@@ -57,7 +58,7 @@
       font-weight: 500;
     }
     &:hover {
-      box-shadow: 0 0 25px #fef4f5;
+      border-color: var(--accent-color);
     }
 
     @media screen and (max-width: 450px) {
@@ -71,11 +72,11 @@
 }
 
 .app__footer-cards .app__footer-card:last-child {
-  background-color: #ffffff;
+  background-color: var(--surface-color);
 }
 
 .app__footer-cards .app__footer-card:last-child:hover {
-  box-shadow: 0 0 25px #f2f7fb;
+  border-color: var(--accent-color);
 }
 
 .app__footer-form {
@@ -89,7 +90,7 @@
     margin: 0.75rem 0;
     border-radius: 10px;
     cursor: pointer;
-    background-color: var(--primary-color);
+    background-color: transparent;
 
     transition: all 0.3s ease-in-out;
 
@@ -97,13 +98,21 @@
     textarea {
       width: 100%;
       padding: 0.95rem;
-      border: none;
+      border: 1px solid var(--border-color);
       border-radius: 7px;
-      background-color: var(--white-color);
+      background-color: var(--surface-color);
 
       font-family: var(--font-base);
-      color: var(--black-color);
+      color: var(--text-color);
       outline: none;
+
+      &::placeholder {
+        color: var(--gray-color);
+      }
+
+      &:focus {
+        border-color: var(--accent-color);
+      }
     }
 
     textarea {
@@ -111,7 +120,7 @@
     }
 
     &:hover {
-      box-shadow: 0 0 25px var(--primary-color);
+      box-shadow: none;
     }
   }
 
@@ -119,7 +128,7 @@
     padding: 1rem 2rem;
     border-radius: 10px;
     border: none;
-    background-color: var(--secondary-color);
+    background-color: var(--accent-fill-color);
 
     font-weight: 500;
     color: var(--white-color);
@@ -131,7 +140,7 @@
     cursor: pointer;
 
     &:hover {
-      background-color: #2430af;
+      background-color: var(--accent-fill-hover-color);
     }
   }
 

@@ -1,9 +1,24 @@
+@use "sass:math";
+
 #home {
   position: relative;
-  background: url("../../assets/bgIMG.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: repeat;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(48rem 40rem at 78% 45%, rgba(37, 99, 235, 0.2), transparent 70%),
+    var(--bg-color);
+
+  // Faint dot grid that fades out towards the edges.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(163, 172, 191, 0.2) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse at 75% 45%, #000, transparent 60%);
+    mask-image: radial-gradient(ellipse at 75% 45%, #000, transparent 60%);
+  }
 
   // disable the default padding styles
   .app__wrapper {
@@ -15,182 +30,374 @@
   }
 }
 
+// Decorative bubbles behind the content, drifting slowly.
+.app__header-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    width: var(--size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(110, 168, 255, 0.13);
+    background: radial-gradient(circle at 30% 25%, rgba(110, 168, 255, 0.08), rgba(37, 99, 235, 0.02) 55%, transparent);
+    animation: bubble-drift var(--time) ease-in-out infinite alternate;
+  }
+
+  span:nth-child(1) { --size: 300px; --time: 17s; --x: -24px; --y: 30px; top: -70px; right: -90px; }
+  span:nth-child(2) { --size: 84px; --time: 11s; --x: 16px; --y: -26px; top: 15%; left: 52%; }
+  span:nth-child(3) { --size: 150px; --time: 15s; --x: 22px; --y: -20px; bottom: -40px; left: 13%; }
+  span:nth-child(4) { --size: 54px; --time: 9s; --x: -14px; --y: -24px; top: 17%; left: 5%; }
+  span:nth-child(5) { --size: 190px; --time: 19s; --x: -26px; --y: -24px; bottom: -70px; right: 3%; }
+  span:nth-child(6) { --size: 30px; --time: 8s; --x: 12px; --y: 22px; bottom: 12%; left: 56%; }
+  span:nth-child(7) { --size: 22px; --time: 10s; --x: -12px; --y: 20px; top: 46%; right: 7%; }
+
+  @media screen and (max-width: 1000px) {
+    span:nth-child(1) { --size: 190px; }
+    span:nth-child(2) { top: 7%; left: 70%; --size: 60px; }
+    span:nth-child(3) { --size: 110px; left: -40px; }
+    span:nth-child(4) { display: none; }
+    span:nth-child(5) { --size: 130px; }
+    span:nth-child(6) { bottom: 44%; left: 86%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    span {
+      animation: none;
+    }
+  }
+}
+
+@keyframes bubble-drift {
+  to {
+    transform: translate(var(--x), var(--y));
+  }
+}
+
 .app__header {
   flex: 1;
   width: 100%;
-  height: 100%;
-  flex-direction: row;
-
-  padding: 6rem 2rem 0rem;
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 4rem;
+  padding: 7rem 2rem 3rem;
 
   @media screen and (min-width: 2000px) {
-    padding-top: 8rem;
+    max-width: 1900px;
+    padding-top: 9rem;
   }
 
-  @media screen and (max-width: 1200px) {
-    flex-direction: column;
+  @media screen and (max-width: 1000px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+    max-width: 640px;
   }
 
   @media screen and (max-width: 450px) {
-    padding: 6rem 1rem 2rem;
+    padding: 6.5rem 1.25rem 3rem;
   }
 }
 
-.app__header-info {
-  flex: 0.65;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  height: 100%;
+.app__header-intro {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--accent-color);
 
-  margin: 0 2rem;
-
-  @media screen and (max-width: 1200px) {
-    width: 100%;
-    margin-right: 0rem;
+  @media screen and (min-width: 2000px) {
+    font-size: 1.75rem;
   }
 }
 
-.app__header-badge {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-  flex-direction: column;
+.app__header-wave {
+  display: inline-block;
+  margin-right: 0.6rem;
+  font-size: 1.75em;
+  line-height: 1;
+  vertical-align: -0.2em;
+  transform-origin: 70% 75%;
+  animation: wave-hand 3.2s ease-in-out 0.8s infinite;
 
-  .badge-cmp,
-  .tag-cmp {
-    padding: 1rem 2rem;
-    background: var(--white-color);
-    border-radius: 15px;
-    flex-direction: row;
-    width: auto;
-
-    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
+}
 
-  .tag-cmp {
-    flex-direction: column;
-    margin-top: 3rem;
+// A quick wave, then a rest.
+@keyframes wave-hand {
+  0%, 50%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-10deg); }
+}
 
-    p {
-      width: 100%;
-      text-transform: uppercase;
-      text-align: right;
-    }
-  }
+.app__header-title {
+  margin-top: 1rem;
+  font-size: clamp(2.35rem, 4.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text-color);
+  text-wrap: balance;
 
   span {
-    font-size: 2.5rem;
-
-    @media screen and (min-width: 2000px) {
-      font-size: 5rem;
-    }
-  }
-
-  @media screen and (max-width: 1200px) {
-    justify-content: flex-start;
-    align-items: flex-start;
-  }
-}
-
-.app__header-circles {
-  flex: 0.75;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  align-items: flex-start;
-  height: 100%;
-  margin-left: 1rem;
-
-  div {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-
-    background: var(--white-color);
-    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
-
-    img {
-      width: 60%;
-      height: 60%;
-    }
-  }
-
-  // circles with different height & width
-
-  div:nth-child(1) {
-    width: 100px;
-    height: 100px;
-  }
-
-  div:nth-child(2) {
-    margin: 1.75rem;
-    width: 150px;
-    height: 150px;
-  }
-
-  div:nth-child(3) {
-    width: 70px;
-    height: 70px;
+    color: var(--accent-color);
   }
 
   @media screen and (min-width: 2000px) {
-    div:nth-child(2) {
-      width: 400px;
-      height: 400px;
+    font-size: 6.5rem;
+  }
+}
+
+.app__header-text {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--gray-color);
+
+  @media screen and (min-width: 2000px) {
+    max-width: 50rem;
+    font-size: 1.9rem;
+  }
+}
+
+.app__header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+.app__header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-visible {
+    outline: 3px solid rgba(110, 168, 255, 0.6);
+    outline-offset: 3px;
+  }
+
+  @media screen and (min-width: 2000px) {
+    padding: 1.4rem 2.4rem;
+    font-size: 1.6rem;
+  }
+
+  @media screen and (max-width: 450px) {
+    flex: 1 1 100%;
+  }
+}
+
+.app__header-btn--primary {
+  background: var(--accent-fill-color);
+  color: var(--white-color);
+
+  &:hover {
+    background: var(--accent-fill-hover-color);
+  }
+}
+
+.app__header-btn--secondary {
+  background: var(--surface-color);
+  border-color: var(--border-color);
+  color: var(--text-color);
+
+  &:hover {
+    border-color: var(--accent-color);
+  }
+}
+
+.app__header-stats {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-color);
+  list-style: none;
+
+  strong {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--text-color);
+  }
+
+  span {
+    display: block;
+    max-width: 8.5rem;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--gray-color);
+  }
+
+  @media screen and (min-width: 2000px) {
+    strong {
+      font-size: 3rem;
     }
 
-    div:nth-child(3) {
-      width: 170px;
-      height: 170px;
-    }
-
-    div:nth-child(1) {
-      width: 200px;
-      height: 200px;
+    span {
+      max-width: 18rem;
+      font-size: 1.4rem;
     }
   }
 
-  @media screen and (max-width: 1200px) {
-    width: 100%;
-    flex-direction: row;
-    flex-wrap: wrap;
-    margin-left: 0;
+  @media screen and (max-width: 450px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
 
-    div {
-      margin: 1rem;
+    strong {
+      font-size: 1.5rem;
+    }
+
+    span {
+      font-size: 0.8rem;
     }
   }
 }
 
-.app__header-img {
-  flex: 1;
-  height: 100%;
+// The portrait is a cut-out standing on the bottom edge of the section. A glass bubble
+// sits behind the head and ends at the neck, leaving the shoulders free. The tools orbit
+// in 3D: behind the head on the far half of the ring, and below the chin on the near half.
+// Sizes are in cqw, so everything scales with the width of the portrait.
+$orbit-x: 55;
+$orbit-y: 34;
+$orbit-tilt: -10deg;
+$orbit-time: 18s;
 
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
+.app__header-portrait {
   position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1 / 1.2;
+  place-self: end center;
+  margin-bottom: -3rem; // cancels the padding under the grid
+  container-type: inline-size;
+
+  @media screen and (min-width: 2000px) {
+    max-width: 720px;
+  }
+
+  @media screen and (max-width: 450px) {
+    max-width: 290px;
+  }
+}
+
+// A large glass bubble, matching the small ones that drift around the page.
+.app__header-disc {
+  position: absolute;
+  top: 0;
+  left: 4%;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(150, 190, 255, 0.28);
+  background:
+    radial-gradient(circle at 28% 20%, rgba(190, 215, 255, 0.2), transparent 45%),
+    linear-gradient(135deg, rgba(60, 105, 200, 0.1), rgba(110, 168, 255, 0.34));
+  box-shadow:
+    inset 0 0 50px rgba(110, 168, 255, 0.14),
+    0 0 90px -20px rgba(37, 99, 235, 0.5);
+}
+
+.app__header-cutout {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
 
   img {
+    display: block;
     width: 100%;
+  }
+}
+
+.app__header-orbit {
+  position: absolute;
+  top: 79cqw;
+  left: 50%;
+  width: #{$orbit-x * 2}cqw;
+  height: #{$orbit-y * 2}cqw;
+  border: 1.5px solid rgba(150, 190, 255, 0.45);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate($orbit-tilt);
+  pointer-events: none;
+}
+
+.app__header-orbit--back {
+  z-index: 1;
+  clip-path: inset(0 0 50% 0);
+  opacity: 0.55;
+}
+
+.app__header-orbit--front {
+  z-index: 3;
+  clip-path: inset(50% 0 0 0);
+}
+
+@keyframes tool-orbit {
+  @for $i from 0 through 36 {
+    $angle: $i * 10deg;
+    $x: $orbit-x * math.cos($angle);
+    $y: $orbit-y * math.sin($angle);
+    $near: math.sin($angle);
+
+    #{math.percentage(math.div($i, 36))} {
+      z-index: if($near >= 0, 4, 1);
+      transform:
+        translate(-50%, -50%)
+        translate(
+          #{$x * math.cos($orbit-tilt) - $y * math.sin($orbit-tilt)}cqw,
+          #{$x * math.sin($orbit-tilt) + $y * math.cos($orbit-tilt)}cqw
+        )
+        scale(#{0.86 + 0.22 * $near});
+      filter: brightness(#{0.86 + 0.14 * $near});
+    }
+  }
+}
+
+.app__header-tool {
+  position: absolute;
+  top: 79cqw;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 12.5cqw;
+  height: 12.5cqw;
+  border: 1px solid rgba(150, 190, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(17, 21, 33, 0.92);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.8), 0 0 24px -6px rgba(110, 168, 255, 0.5);
+  animation: tool-orbit $orbit-time linear infinite;
+
+  img {
+    width: 56%;
+    height: 56%;
     object-fit: contain;
-    z-index: 1;
   }
 
-  .overlay_circle {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 0;
-    width: 100%;
-    height: 90%;
+  @for $i from 1 through 3 {
+    &--#{$i} {
+      animation-delay: math.div($orbit-time * ($i - 1), -3);
+    }
   }
 
-  @media screen and (max-width: 1200px) {
-    margin: 2rem 0;
+  @media (prefers-reduced-motion: reduce) {
+    animation-play-state: paused;
   }
 }

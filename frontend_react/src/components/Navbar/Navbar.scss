@@ -6,11 +6,11 @@
   align-items: center;
 
   padding: 1rem 2rem;
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(11, 13, 20, 0.78);
   // box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
   position: fixed;
   z-index: 2;
 }
@@ -23,6 +23,7 @@
   img {
     width: 90px;
     height: 20px;
+    filter: brightness(0) invert(1); // the logo file is black
 
     @media screen and (min-width: 2000px) {
       width: 180px;
@@ -65,13 +66,13 @@
       transition: all 0.3s ease-in-out;
 
       &:hover {
-        color: var(--secondary-color);
+        color: var(--accent-color);
       }
     }
 
     &:hover {
       div {
-        background: var(--secondary-color);
+        background: var(--accent-fill-color);
       }
     }
   }
@@ -90,7 +91,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--secondary-color);
+  background-color: var(--accent-fill-color);
 
 
   svg {
@@ -116,18 +117,15 @@
     align-items: flex-end;
     flex-direction: column;
     
-    background: url('../../assets/bgWhite.png');
-    background-color: var(--white-color);
-    background-size: cover;
-    background-repeat: repeat;
+    background-color: var(--surface-color);
 
     /* top box shadow */
-    box-shadow: 0px 0px 20px rgba(168, 168, 168, 0.15);
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.6);
 
     svg {
       width: 35px;
       height: 35px;
-      color: var(--secondary-color);
+      color: var(--accent-color);
       margin: 0.5rem 1rem;
     }
 
@@ -156,7 +154,7 @@
           transition: all 0.3s ease-in-out;
 
           &:hover {
-            color: var(--secondary-color);
+            color: var(--accent-color);
           }
         }
       }

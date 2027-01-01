@@ -3,13 +3,14 @@ import { motion } from 'framer-motion';
 
 import { AppWrap, MotionWrap } from '../../wrapper';
 import { urlFor, client } from '../../client';
+import logoTone from '../../constants/logoTones';
 import './Skills.scss'
 
 const Skills = () => {
   const [skills, setSkills] = useState([]);
 
   useEffect(() => {
-    const skillsQuery = '*[_type == "skills"]';
+    const skillsQuery = '*[_type == "skills"] | order(lower(name) asc)';
 
     client.fetch(skillsQuery).then((data) => {
       setSkills(data);
@@ -33,7 +34,7 @@ const Skills = () => {
                 className="app__flex"
                 style={{ backgroundColor: skill.bgColor }}
               >
-                <img src={urlFor(skill.icon)} alt={skill.name} />
+                <img src={urlFor(skill.icon)} alt={skill.name} className={logoTone(skill.name)} />
               </div>
               <p className="p-text">{skill.name}</p>
             </motion.div>

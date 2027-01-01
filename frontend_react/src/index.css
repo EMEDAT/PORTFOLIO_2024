@@ -3,13 +3,24 @@
 :root {
   --font-base: "DM Sans", sans-serif;
 
-  --primary-color: #edf2f8;
-  --secondary-color: #313bac;
-  --black-color: #030303;
-  --lightGray-color: #e4e4e4;
-  --gray-color: #6b7688;
-  --brown-color: #46364a;
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-color: #0b0d14;
+  --bg-alt-color: #11141d;
+  --surface-color: #191d29;
+  --surface-hover-color: #222737;
+  --border-color: #2a3042;
+
+  /* Text */
+  --text-color: #eef1f8;
+  --gray-color: #a3acbf;
   --white-color: #ffffff;
+
+  /* Accent: the first is for text and icons, the fills carry white text */
+  --accent-color: #6ea8ff;
+  --accent-fill-color: #2563eb;
+  --accent-fill-hover-color: #1d4fd0;
 }
 
 * {
@@ -17,4 +28,8 @@
   padding: 0;
   margin: 0;
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-color);
 }

@@ -34,6 +34,7 @@ import CSharp from '../assets/c--4.svg';
 import reactNative from '../assets/react-native-1.svg';
 import appwrite from '../assets/appwrite.png';
 import java from '../assets/java-4.svg';
+import claude from '../assets/claude.svg';
 
 import about01 from '../assets/about01.png';
 import about02 from '../assets/about02.png';
@@ -173,6 +174,7 @@ const images = {
   jobSearch,
   github,
   java,
+  claude,
   ai_insurance,
   barterTrybe,
   boulevardlegacy,

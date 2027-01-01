@@ -33,16 +33,6 @@ const About = () => {
                 <p className="p-text" style={{ marginTop: 10 }}>{about.description}</p>
               </motion.div>
             ))}
-            <div className="newarea">
-              <a 
-                className='zero' 
-                href="https://drive.google.com/drive/folders/1cOYtdud-9AnEKLAGpoLiAhcR5cs1zhqN?usp=drive_link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Download Resume
-              </a>
-            </div>
     </div>
     </>
   );

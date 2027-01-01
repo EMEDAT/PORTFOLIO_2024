@@ -12,35 +12,6 @@
   margin-top: 2rem;
 }
 
-.zero {
-  color: #000;
-}
-
-.newarea {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  flex-basis: 75%;
-  font-weight: 800;
-  background-color: var(--primary-color); 
-  color: #000;
-  border-radius: 10px; 
-  padding: 10px 20px; 
-  margin-top: 20px; 
-  cursor: pointer; 
-  transition: background-color 0.3s ease; 
- 
-  &:hover {
-     background-color: var(--secondary-color); 
-     color: white; 
-     .zero {
-      color: white;
-     }
-    }
-  }
- 
-
 .app__profile-item {
   width: 190px;
   display: flex;
