@@ -145,6 +145,12 @@
     }
   }
 
+  .app__work-link {
+    color: var(--secondary-color);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
   .app__work-tag {
     position: absolute;
     padding: 0.5rem 1rem;

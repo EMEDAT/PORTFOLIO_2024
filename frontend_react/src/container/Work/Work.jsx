@@ -9,6 +9,15 @@ import './Work.scss';
 
 const EXPERIMENT_TAGS = ['UI/UX', 'Mini/Side Projects'];
 
+// Turns [label](https://...) in a description into a clickable link.
+const renderDescription = (text = '') => (text || '').split(/(\[[^\]]+\]\(https?:\/\/[^\s)]+\))/g).map((part, index) => {
+  const match = part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+
+  return match ? (
+    <a key={index} href={match[2]} target="_blank" rel="noreferrer" className="app__work-link">{match[1]}</a>
+  ) : part;
+});
+
 const WorkCard = ({ work }) => (
   <div className="app__work-item app__flex">
     <div className="app__work-img app__flex">
@@ -46,7 +55,7 @@ const WorkCard = ({ work }) => (
     </div>
     <div className="app__work-content app__flex">
       <h4 className="bold-text">{work.title}</h4>
-      <p className="p-text" style={{ marginTop: 10 }}>{work.description}</p>
+      <p className="p-text" style={{ marginTop: 10 }}>{renderDescription(work.description)}</p>
       <div className="app__work-tag app__flex">
         <p className="p-text">{work.tags?.[0]}</p>
       </div>
